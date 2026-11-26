@@ -23,11 +23,13 @@ class Unit:
 
     def baseRepresentation(self): return {self.BASE_UNITS[i]: self.baseUnits[i] for i in range(7)}
     def __repr__(self): return f"Unit(short: {self.short}, exponents: {self.baseUnits} )"
-    def __str__(self): return f"Unit:\n    Short name: {self.short}\n    Exponents: {self.baseRepresentation()}\n"
+    def __str__(self): return f"Unit:\n    Short name: {self.short}\n\tExponents: {self.baseRepresentation()}\n"
 
 def main():
     print("Running EES2...")
     e1 = Unit("N")
     e1.define((-2, 1, 1, 0,0,0,0))
     print(e1)
-main()
+
+if __name__ == "__main__":
+    main()
