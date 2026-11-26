@@ -7,7 +7,7 @@ def superscript(n, skipOnes=True):
         else: out += "⁰¹²³⁴⁵⁶⁷⁸⁹"[int(c)]
     return out
 
-def formattedFactorization(factors, rational=False, skipZeros=True, skipOnes=True):
+def formattedFactorization(factors, rational=True, skipZeros=True, skipOnes=True):
     if not isinstance(factors, dict): raise TypeError(f"Expected dict, got {type(factors)}")
     out = ""
     if rational:

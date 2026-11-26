@@ -1,3 +1,5 @@
+from formatter import *
+
 class Unit:
     BASE_UNITS = ("s", "m", "kg", "A", "K", "mol", "cd")
     # short = korte naam (bv J), baseUnits = tuple met 7 basismachten (s, m, kg, A, K, mol, cd)
@@ -26,7 +28,7 @@ class Unit:
     # outputs
     def baseRepresentation(self): return {self.BASE_UNITS[i]: self.baseUnits[i] for i in range(7)}
     def __repr__(self): return f"Unit(short: {self.short}, exponents: {self.baseUnits} )"
-    def __str__(self): return f"Unit:\n    Short name: {self.short}\n\tExponents: {self.baseRepresentation()}\n"
+    def __str__(self): return f"Unit:\n    Short name: {self.short}\n    Exponents: {formattedFactorization(self.baseRepresentation())}\n"
 
 def main():
     print("Running EES2...")
