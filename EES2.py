@@ -1,4 +1,5 @@
 class Unit:
+    BASE_UNITS = ("s", "m", "kg", "A", "K", "mol", "cd")
     # short = korte naam (bv J), baseUnits = tuple met 7 basismachten (s, m, kg, A, K, mol, cd)
     def __init__(self, shrt, base_units=(0,0,0,0,0,0,0)):
         self.short = shrt
@@ -15,11 +16,18 @@ class Unit:
         if not  (isinstance(key, int) and 0 <= key <= 7): raise KeyError(f"Base unit with index {key} does not exist (valid range: 0-6)")
         else: return self.baseUnits[key]
 
-    def define(self, new_base):
-        self = Unit(self.short, new_base)
+    def define(self, base_units):
+        if not isinstance(base_units, tuple): raise TypeError(f"Expected 7-tuple, got {type(base_units)}")
+        elif len(base_units)==7: self.baseUnits = base_units
+        else: raise IndexError(f"Expected 7 arguments, received {len(base_units)}")
+
+    def baseRepresentation(self): return {self.BASE_UNITS[i]: self.baseUnits[i] for i in range(7)}
+    def __repr__(self): return f"Unit(short: {self.short}, exponents: {self.baseUnits} )"
+    def __str__(self): return f"Unit:\n    Short name: {self.short}\n    Exponents: {self.baseRepresentation()}\n"
 
 def main():
     print("Running EES2...")
     e1 = Unit("N")
     e1.define((-2, 1, 1, 0,0,0,0))
+    print(e1)
 main()
