@@ -31,11 +31,49 @@ def formattedFactorization(factors, rational=True, skipZeros=True, skipOnes=True
     if out=="": out = "1" # om lege strings te voorkomen
     return out
 
+def getSD(x): return len(str(x).replace(".", "").lstrip("-").lstrip("0"))
+
+class Value:
+    def __init__(self, symbol, subscript="", val=0, order=0):
+        self.symbol = symbol
+        self.subscript = subscript
+        self.val = str(val)
+        self.order = order
+
+    def __str__(self):
+        return f"{self.val}x10{superscript(self.order)}"
+    def __repr__(self):
+        return f"{self.symbol}_{self.subscript}: value {self.val}, order {self.order}"
+
+    def getBC(self): # kan ook met get-setattribute?
+        return getSD(self.val)
+    def increaseBC(self, destBC, oldBC=0): # past beduidende cijfers (BC) aan en retourneert de nieuwe waarde
+        if oldBC==0: oldBC = self.getBC()
+        if oldBC == destBC: return self.val
+        if destBC < oldBC: raise OverflowError(f"Can only increase significant digits, tried to decrease {oldBC} to {destBC}")
+        for i in range(destBC - oldBC):
+            if i==0 and ("." not in self.val): self.val += "."
+            self.val += "0"
+        return self.val
+
+
+    def rescaled(self, destOrder, keepBC=False):
+        newval = str(float(self.val) * (10**(self.order-destOrder)))
+        if keepBC: newval = self.increaseBC(self.getBC(), getSD(newval))
+        self.val = newval
+        self.order = destOrder
+        return str(self)
+
+
 def tests():
     print(superscript(-1203))
     print(formattedFactorization({'kg':1,'m':1,'s':-2}))
     print(formattedFactorization({'kg':1,'m':1,'s':-2, 'K':0}, True))
     print(formattedFactorization({'s':-2, 'K':0}, True))
+    num1 = Value("F", "", 12, 3)
+    print(num1)
+    num1.rescaled(6, True)
+    print(num1)
     return True
 
 if __name__ == "__main__":
