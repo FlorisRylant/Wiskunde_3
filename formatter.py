@@ -31,30 +31,30 @@ def formattedFactorization(factors, rational=True, skipZeros=True, skipOnes=True
     if out=="": out = "1" # om lege strings te voorkomen
     return out
 
+
+# voor (vormgegeven) waarden
 class Value:
     def __init__(self, symbol, subscript="", val=0, order=0):
         self.symbol = symbol
         self.subscript = subscript
         self.val = str(val)
-        self.order = order
+        self.order = order # tienmacht
 
-    def __str__(self):
-        return f"{self.val}x10{superscript(self.order)}"
-    def __repr__(self):
-        return f"{self.symbol}_{self.subscript}: value {self.val}, order {self.order}"
+    def __str__(self): return f"{self.val}x10{superscript(self.order)}"
+    def __repr__(self): return f"{self.symbol}_{self.subscript}: value {self.val}, order {self.order}"
 
     def getSD(self): # kan ook met get-setattribute?
         return len(str(self.val).replace(".", "").lstrip("-").lstrip("0"))
     def increaseSD(self, destSD, oldSD=0): # past beduidende cijfers (SD) aan en retourneert de nieuwe waarde
         if oldSD==0: oldSD = self.getSD()
-        if oldSD == destSD: return self.val
+        if oldSD == destSD: return self.val # als het aantal SD al correct is verandert er niets
         if destSD < oldSD: raise OverflowError(f"Can only increase significant digits, tried to decrease {oldSD} to {destSD}")
         for i in range(destSD - oldSD):
             if i==0 and ("." not in self.val): self.val += "."
             self.val += "0"
         return self.val
 
-
+    # past de tienmacht aan => kan alleen naar hogere macht met keepSD aan want anders krijgen de beduidende cijfers problemen
     def rescaled(self, destOrder, keepSD=False):
         newval = str(float(self.val) * (10**(self.order-destOrder)))
         self.val = newval
