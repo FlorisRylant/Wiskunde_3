@@ -31,8 +31,6 @@ def formattedFactorization(factors, rational=True, skipZeros=True, skipOnes=True
     if out=="": out = "1" # om lege strings te voorkomen
     return out
 
-def getSD(x): return len(str(x).replace(".", "").lstrip("-").lstrip("0"))
-
 class Value:
     def __init__(self, symbol, subscript="", val=0, order=0):
         self.symbol = symbol
@@ -45,22 +43,22 @@ class Value:
     def __repr__(self):
         return f"{self.symbol}_{self.subscript}: value {self.val}, order {self.order}"
 
-    def getBC(self): # kan ook met get-setattribute?
-        return getSD(self.val)
-    def increaseBC(self, destBC, oldBC=0): # past beduidende cijfers (BC) aan en retourneert de nieuwe waarde
-        if oldBC==0: oldBC = self.getBC()
-        if oldBC == destBC: return self.val
-        if destBC < oldBC: raise OverflowError(f"Can only increase significant digits, tried to decrease {oldBC} to {destBC}")
-        for i in range(destBC - oldBC):
+    def getSD(self): # kan ook met get-setattribute?
+        return len(str(self.val).replace(".", "").lstrip("-").lstrip("0"))
+    def increaseSD(self, destSD, oldSD=0): # past beduidende cijfers (SD) aan en retourneert de nieuwe waarde
+        if oldSD==0: oldSD = self.getSD()
+        if oldSD == destSD: return self.val
+        if destSD < oldSD: raise OverflowError(f"Can only increase significant digits, tried to decrease {oldSD} to {destSD}")
+        for i in range(destSD - oldSD):
             if i==0 and ("." not in self.val): self.val += "."
             self.val += "0"
         return self.val
 
 
-    def rescaled(self, destOrder, keepBC=False):
+    def rescaled(self, destOrder, keepSD=False):
         newval = str(float(self.val) * (10**(self.order-destOrder)))
-        if keepBC: newval = self.increaseBC(self.getBC(), getSD(newval))
         self.val = newval
+        if keepSD: self.increaseSD(self.getSD())
         self.order = destOrder
         return str(self)
 
