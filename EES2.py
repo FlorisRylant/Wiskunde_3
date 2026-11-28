@@ -1,5 +1,6 @@
 from formatter import *
 
+# ----------------------------------------------------------------------------------------------------------------------------------------------------
 class Unit:
     BASE_UNITS = ("s", "m", "kg", "A", "K", "mol", "cd")
     # short = korte naam (bv J), baseUnits = tuple met 7 basismachten (s, m, kg, A, K, mol, cd)
@@ -29,12 +30,36 @@ class Unit:
     def baseRepresentation(self): return {self.BASE_UNITS[i]: self.baseUnits[i] for i in range(7)}
     def __repr__(self): return f"Unit(short: {self.short}, exponents: {self.baseUnits} )"
     def __str__(self): return f"Unit:\n    Short name: {self.short}\n    Exponents: {formattedFactorization(self.baseRepresentation())}\n"
+    def exponents(self): return formattedFactorization(self.baseRepresentation())
+# ----------------------------------------------------------------------------------------------------------------------------------------------------
+
+
+
+# ----------------------------------------------------------------------------------------------------------------------------------------------------
+class Quantity:
+    def __init__(self, name, symbol, unit):
+        self.symbol = symbol
+        self.unit = unit
+        self.name = name
+
+    def __str__(self): return f"{self.name} ({self.symbol})"
+    def __repr__(self): return f"Quantity: {self.symbol} with unit {self.unit.short}"
+
+# ----------------------------------------------------------------------------------------------------------------------------------------------------
+
 
 def main():
     print("Running EES2...")
-    e1 = Unit("N")
-    e1.define((-2, 1, 1, 0,0,0,0))
-    print(e1)
+
+    newton = Unit("N")
+    newton.define((-2, 1, 1, 0,0,0,0))
+    print(newton)
+
+    second = Unit("s", (0, 0, 1, 0,0,0,0))
+
+    time = Quantity("time", "t", second)
+    print(time)
+    print(repr(time))
 
 if __name__ == "__main__":
     main()
