@@ -65,12 +65,12 @@ class Operator:
     def __repr__(self): return f"Operator: {self.symbol}, precedence {self.precedence}"
     def __str__(self): return {self.symbol}
     def format(self, *args): return self.formatted.format(*args)
-    def __call__(self, *args): return self.formula(*tuple([i() for i in args])) # werkt nog niet op Values
+    def __call__(self, *args): return self.formula(*tuple([i() for i in args]))
 # ----------------------------------------------------------------------------------------------------------------------------------------------------
 
 
 def main():
-    print("Running EES2...")
+    print(f"Running EES2 at {__file__}")
 
     newton = Unit("N")
     newton.define((-2, 1, 1, 0,0,0,0))

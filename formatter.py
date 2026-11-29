@@ -66,6 +66,8 @@ class Value:
 
 
 def tests():
+    print(f"Running formatter.py at {__file__}")
+
     print(superscript(-1203))
     print(formattedFactorization({'kg':1,'m':1,'s':-2}))
     print(formattedFactorization({'kg':1,'m':1,'s':-2, 'K':0}, True))
