@@ -51,20 +51,21 @@ class Function: # steeds één operator met meerdere argumenten => boomstructuur
         self.operator = operator
         self.args = args
 
-    def __repr__(self): return f"{self.operator.symbol}({', '.join([str(a) for a in self.args])})"
-
+    def __repr__(self): return f"{self.operator.symbol}({', '.join([str(i) for i in self.args])})"
     def __call__(self): return self.operator(*self.args)
 
+
 class Operator:
-    def __init__(self, symbol, formatted, formula):
+    def __init__(self, symbol, formatted, precedence, formula):
         self.symbol = symbol
         self.formatted = formatted
+        self.precedence = precedence # lager = later in de volgorde van bewerkingen
         self.formula = formula
 
-    def __repr__(self): return f"Operator: {self.symbol}"
+    def __repr__(self): return f"Operator: {self.symbol}, precedence {self.precedence}"
     def __str__(self): return {self.symbol}
     def format(self, *args): return self.formatted.format(*args)
-    def __call__(self, *args): return self.formula(*args)
+    def __call__(self, *args): return self.formula(*tuple([i() for i in args])) # werkt nog niet op Values
 # ----------------------------------------------------------------------------------------------------------------------------------------------------
 
 
@@ -80,6 +81,12 @@ def main():
     time = Quantity("time", "t", second)
     print(time)
     print(repr(time))
+
+    plus = Operator("+", "({} + {})",1, lambda a, b: a()+b())
+    a = Value("T", "1", 0, 0)
+    b = Value("T", "2", 10, 0)
+    totaal = Function(plus, a, b)
+    print(totaal)
 
 if __name__ == "__main__":
     main()
