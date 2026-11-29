@@ -82,11 +82,12 @@ def main():
     print(time)
     print(repr(time))
 
-    plus = Operator("+", "({} + {})",1, lambda a, b: a()+b())
-    a = Value("T", "1", 0, 0)
+    plus = Operator("+", "({} + {})",1, lambda i1, i2: i1+i2)
+    a = Value("T", "1", 12, 2)
     b = Value("T", "2", 10, 0)
     totaal = Function(plus, a, b)
     print(totaal)
+    print(totaal())
 
 if __name__ == "__main__":
     main()
