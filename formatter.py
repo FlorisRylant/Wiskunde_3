@@ -62,6 +62,8 @@ class Value:
         self.order = destOrder
         return str(self)
 
+    def __call__(self, *args): return float(self.val) * 10**self.order # geeft gewoon de numerieke waarde, beduidende cijfers moet apart.
+
 
 def tests():
     print(superscript(-1203))
