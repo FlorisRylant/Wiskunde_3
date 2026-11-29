@@ -30,7 +30,6 @@ class Unit:
     def baseRepresentation(self): return {self.BASE_UNITS[i]: self.baseUnits[i] for i in range(7)}
     def __repr__(self): return f"Unit(short: {self.short}, exponents: {self.baseUnits} )"
     def __str__(self): return f"Unit:\n    Short name: {self.short}\n    Exponents: {formattedFactorization(self.baseRepresentation())}\n"
-    def exponents(self): return formattedFactorization(self.baseRepresentation())
 # ----------------------------------------------------------------------------------------------------------------------------------------------------
 
 
@@ -38,13 +37,34 @@ class Unit:
 # ----------------------------------------------------------------------------------------------------------------------------------------------------
 class Quantity:
     def __init__(self, name, symbol, unit):
-        self.symbol = symbol
-        self.unit = unit
+        self.symbol = symbol # nog support maken voor meerdere symbolen
+        self.unit = unit     # meerdere eenheden
         self.name = name
 
     def __str__(self): return f"{self.name} ({self.symbol})"
     def __repr__(self): return f"Quantity: {self.symbol} with unit {self.unit.short}"
 
+# Value-class zit in formatter.py
+
+class Function: # steeds één operator met meerdere argumenten => boomstructuur van berekening
+    def __init__(self, operator, *args):
+        self.operator = operator
+        self.args = args
+
+    def __repr__(self): return f"{self.operator.symbol}({', '.join([str(a) for a in self.args])})"
+
+    def __call__(self): return self.operator(*self.args)
+
+class Operator:
+    def __init__(self, symbol, formatted, formula):
+        self.symbol = symbol
+        self.formatted = formatted
+        self.formula = formula
+
+    def __repr__(self): return f"Operator: {self.symbol}"
+    def __str__(self): return {self.symbol}
+    def format(self, *args): return self.formatted.format(*args)
+    def __call__(self, *args): return self.formula(*args)
 # ----------------------------------------------------------------------------------------------------------------------------------------------------
 
 
