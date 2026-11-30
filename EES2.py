@@ -30,6 +30,20 @@ class Unit:
     def baseRepresentation(self): return {self.BASE_UNITS[i]: self.baseUnits[i] for i in range(7)}
     def __repr__(self): return f"Unit(short: {self.short}, exponents: {self.baseUnits} )"
     def __str__(self): return f"Unit:\n    Short name: {self.short}\n    Exponents: {formattedFactorization(self.baseRepresentation())}\n"
+
+    # bewerkingen
+    def __eq__(self, other): return (self.short == other.short) and (self.baseUnits == other.baseUnits)
+
+    def __add__(self, other):
+        if self == other: return self
+        if self.baseUnits == other.baseUnits: return self
+        raise TypeError(f"Can't add {self.short} and {other.short}, mismatching units")
+
+    def __sub__(self, other): return self + other
+    def __mul__(self, other): return Unit(self.short+other.short, tuple([self[i] + other[i] for i in range(7)]))
+    def __truediv__(self, other): return Unit(self.short+other.short+superscript(-1), tuple([self[i] - other[i] for i in range(7)]))
+
+
 # ----------------------------------------------------------------------------------------------------------------------------------------------------
 
 
@@ -76,7 +90,7 @@ def main():
     newton.define((-2, 1, 1, 0,0,0,0))
     print(newton)
 
-    second = Unit("s", (0, 0, 1, 0,0,0,0))
+    second = Unit("s", (1, 0, 0, 0,0,0,0))
 
     time = Quantity("time", "t", second)
     print(time)
@@ -88,6 +102,11 @@ def main():
     totaal = Function(plus, a, b)
     print(totaal)
     print(totaal())
+
+    print(repr(newton + newton))
+    print(repr(newton * second))
+    print(repr(second/second))
+    print(repr(second/newton))
 
 if __name__ == "__main__":
     main()
