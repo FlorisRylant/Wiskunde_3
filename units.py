@@ -35,6 +35,7 @@ class Unit:
     def __repr__(self): return f"Unit(short: {self.short}, exponents: {self.baseUnits} )"
     def __str__(self): return f"Unit:\n    Short name: {self.short}\n    Exponents: {self.exponentView()}\n"
     def exponentView(self): return formattedFactorization(self.baseRepresentation())
+    def summary(self): return f"{self.short}: {self.exponentView()}"
 
     # bewerkingen
     def __eq__(self, other): return (self.short == other.short) and (self.baseUnits == other.baseUnits)
@@ -56,7 +57,7 @@ def readUnitData(origin):
         src.close()
     unitList = []
     for row in data:
-        if len(row)==0 or row[0]=="#": continue
+        if row[0]=="#" or row=="\n": continue
         elif ":" in row:
             gegevens = row.strip("\n").split(":")
             unitList.append(Unit(gegevens[0],tuple([int(i) for i in gegevens[1].split(',')])))
@@ -81,7 +82,7 @@ def tests():
 
     unitList = readUnitData("unit_data.txt")
     for u in unitList:
-        print(u.exponentView()  )
+        print(u.summary())
 
     newton = Unit("N")
     newton.define((-2, 1, 1, 0,0,0,0))
