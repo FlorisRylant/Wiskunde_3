@@ -1,3 +1,6 @@
+# Lege regel of # vanvoor = commentaar
+# syntax: symbool definitietype data
+# definitietype: ":" voor 7 basisexponenten, "=" voor definitie in functie van andere eenheden (index in de live aangemaakte lijst), * voor pos. en - voor neg. exponent
 # Basiseenheden
 s:1,0,0,0,0,0,0
 m:0,1,0,0,0,0,0
@@ -8,5 +11,5 @@ mol:0,0,0,0,0,1,0
 cd:0,0,0,0,0,0,1
 #
 # Mechanica
-N=*4*3/2/2
-J=*11*3
+N=*2*1/0/0
+J=*7*1
