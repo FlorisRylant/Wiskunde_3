@@ -52,6 +52,7 @@ class Function: # steeds één operator met meerdere argumenten => boomstructuur
         self.args = args
 
     def __repr__(self): return f"{self.operator.symbol}({', '.join([str(i) for i in self.args])})"
+    def __str__(self): return self.operator.format(*self.args)
     def __call__(self): return self.operator(*self.args)
 
 
@@ -82,12 +83,19 @@ def main():
     print(time)
     print(repr(time))
 
-    plus = Operator("+", "({} + {})",1, lambda i1, i2: i1+i2)
+    addition = Operator("+", "({} + {})",1, lambda i1, i2: i1+i2)
+    subtraction = Operator("-", "({} - {})",1,lambda i1, i2: i1 + i2*(-1))
+    multiplication = Operator("*", "({} * {})",2, lambda i1, i2: i1*i2)
+    division = Operator("/", "({} / {})",2, lambda i1, i2: i1*(i2**(-1)))
     a = Value("T", "1", 12, 2)
     b = Value("T", "2", 10, 0)
-    totaal = Function(plus, a, b)
-    print(totaal)
-    print(totaal())
+    plusTotaal = Function(addition, a, b)
+    minTotaal = Function(subtraction, a, b)
+    maalTotaal = Function(multiplication, a, b)
+    deelTotaal = Function(division, a, b)
+    for totaal in [plusTotaal, minTotaal, maalTotaal, deelTotaal]:
+        print(str(totaal), end=" = ")
+        print(totaal())
 
 if __name__ == "__main__":
     main()
