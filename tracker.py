@@ -19,10 +19,20 @@ def getStats(filePath):
     out["nonSpaceCharacters"] = out["characters"] - out["spaces"]
     return out
 
+def getTotalStats(filePaths):
+    out = {"lineCount":0, "emptyLines":0, "characters":0, "spaces":0, "fullLines":0, "nonSpaceCharacters":0}
+    for fP in filePaths:
+        data = getStats(fP)
+        for k in out.keys():
+            out[k] = out[k] + data[k]
+        print(f"Got {fP} stats")
+    return out
+
 def testing():
     print(f"Running tracker.py at {__file__}")
-    
-    print(getTrackedFiles())
-    print(getStats("Readme.MD"))
+
+    tracked = getTrackedFiles()
+    print(tracked)
+    print(getTotalStats(tracked))
 
 if __name__=="__main__": testing()
