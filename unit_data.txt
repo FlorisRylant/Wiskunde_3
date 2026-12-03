@@ -1,0 +1,29 @@
+# Lege regel of # vanvoor = commentaar
+# syntax: symbool definitietype data
+# definitietype: ":" voor 7 basisexponenten, "=" voor definitie in functie van andere eenheden (index in de live aangemaakte lijst), * voor pos. en - voor neg. exponent
+
+# Basiseenheden
+s:1,0,0,0,0,0,0
+m:0,1,0,0,0,0,0
+kg:0,0,1,0,0,0,0
+A:0,0,0,1,0,0,0
+K:0,0,0,0,1,0,0
+mol:0,0,0,0,0,1,0
+cd:0,0,0,0,0,0,1
+
+# Mechanica (N = index 7)
+N=*2*1/0/0
+J=*7*1
+
+# Elektriciteit (C = index 9)
+C=*3*0
+V=*8/9
+ohm=*10/3
+Hz=/0
+W=*8/0
+H=*11/12
+F=/11/12
+VA=*13
+S=/11
+T=*7/3/1
+Wb=*10*0
