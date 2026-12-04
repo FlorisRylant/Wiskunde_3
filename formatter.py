@@ -4,8 +4,9 @@ def superscript(n, skipOnes=True):
     if n==1 and skipOnes: return ""
     out = ""
     for c in str(n):
-        if c == "-": out += "⁻"
-        else: out += "⁰¹²³⁴⁵⁶⁷⁸⁹"[int(c)]
+        if c == "-": out += chr(8315)
+        elif 1 <= int(c) <= 3: out += chr([185, 178, 179][int(c)-1])
+        else: out += chr(int(c)+8304)
     return out
 
 # maakt van een dict met {grondtal: exponent}-paren een lange weergave
