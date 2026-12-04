@@ -3,12 +3,14 @@ from units import Unit, readUnitData
 
 # ----------------------------------------------------------------------------------------------------------------------------------------------------
 class Quantity:
-    def __init__(self, name, symbol, unit):
+    def __init__(self, id:int, name:str, symbol:str, unit:Unit, linkedTo:str=""): # linkedTo = object waar het bijhoort (bv. v_auto en v_fietser)
         self.symbol = symbol # nog support maken voor meerdere symbolen
         self.unit = unit     # meerdere eenheden
         self.name = name
+        self.id = id
+        self.linkedTo = linkedTo
 
-    def __str__(self): return f"{self.name} ({self.symbol})"
+    def __str__(self): return f"{self.name} ({self.symbol}{'_' if self.linkedTo!='' else ''}{self.linkedTo})"
     def __repr__(self): return f"Quantity: {self.symbol} with unit {self.unit.short}"
 
 # Value-class zit in formatter.py
@@ -46,7 +48,7 @@ def main():
 
     second = Unit("s", (1, 0, 0, 0,0,0,0))
 
-    time = Quantity("time", "t", second)
+    time = Quantity(1, "time", "t", second, "absolute")
     print(time)
     print(repr(time))
 
