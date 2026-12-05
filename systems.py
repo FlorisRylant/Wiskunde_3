@@ -1,15 +1,31 @@
 from EES2 import Quantity
 from formatter import Value
 
+# ----------------------------------------------------------------------------------------------------------------------------------------------------
+
 class System:
-    def __init__(self, name:str, trackedVars:list[Quantity]):
+    def __init__(self, name:str, trackedVars:list[Quantity]) -> None: # nog een setupfase: elk systeem heeft step-grootheid?
         self.name = name
         self.trackedVars = trackedVars
-        self.scenes:list[str] = [] # namen van de scenes
+        self.scenes:list[list[Quantity]] = [] # scenes (scene = lijst grootheden)
         self.constraints:list[Constraint] = [] # voorwaarden -> via constraints worden waarden doorgegeven
+        self.sequence:list[int] = [] # de volgorde van de scenes
 
-    def __repr__(self): return f"System: {self.name}, {len(self.scenes)} scenes"
+    def __repr__(self) -> str: return f"System: {self.name}, {len(self.scenes)} scenes"
 
+    def getVar(self, varToTrack:Quantity) -> int: # geeft de index van de gezochte grootheid in de tracked-lijst
+        for i, v in self.trackedVars:
+            if v==varToTrack: return i
+
+    def newScene(self, identifier:str="$$") -> None: # voegt een scenemarkering toe aan de lijst
+        if identifier=="$$": self.scenes.append(str(len(self.scenes)+1))
+        else: self.scenes.append(identifier)
+
+    def sortScenes(self, identifier:Quantity, descends=False):
+        i = self.getVar(identifier)
+        self.sequence = list(range(len(self.scenes))).sort(key=lambda j: self.scenes[j][i], descending=descends)
+
+# ----------------------------------------------------------------------------------------------------------------------------------------------------
 
 class Interval:
     def __init__(self, low:str, up:str, includeLow: bool, includeUp:bool, axis:Quantity):  # onder- en bovengrens (scene), grenzen included, as om op te sorteren (bv T_water)
@@ -30,6 +46,7 @@ class Interval:
         if self.includeLow and self.low[self.axis] == item[self.axis]: return True
         if self.includeUp and self.up[self.axis] == item[self.axis]: return True
 
+# ----------------------------------------------------------------------------------------------------------------------------------------------------
 
 class Constraint:
     """ 
@@ -45,9 +62,10 @@ class Constraint:
         self.type = constraintType # bv verandering, waarde
         self.value = value # verandering = 0, waarde = 10, ...
 
+# ----------------------------------------------------------------------------------------------------------------------------------------------------
 
 def testing():
-    print(f"Running scenes.py at {__file__}")
+    print(f"Running systems.py at {__file__}")
 
 if __name__=="__main__":
     testing()
