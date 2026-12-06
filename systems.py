@@ -1,12 +1,14 @@
-from EES2 import Quantity
+from EES2 import Quantity, Unit
 from formatter import Value
 
 # ----------------------------------------------------------------------------------------------------------------------------------------------------
+stepQuantity = Quantity("step marker", "step", Unit("/"), "system")
 
 class System:
-    def __init__(self, name:str, trackedVars:list[Quantity]) -> None: # nog een setupfase: elk systeem heeft step-grootheid?
+    def __init__(self, name:str, description:str="") -> None: # nog een setupfase: elk systeem heeft step-grootheid?
         self.name = name
-        self.trackedVars = trackedVars
+        self.description = description
+        self.trackedVars:list[Quantity] = [stepQuantity] # stepgrootheid geeft stapmarkeringen weer
         self.scenes:list[list[Quantity]] = [] # scenes (scene = lijst grootheden)
         self.constraints:list[Constraint] = [] # voorwaarden -> via constraints worden waarden doorgegeven
         self.sequence:list[int] = [] # de volgorde van de scenes
@@ -24,6 +26,9 @@ class System:
     def sortScenes(self, identifier:Quantity, descends=False):
         i = self.getVar(identifier)
         self.sequence = list(range(len(self.scenes))).sort(key=lambda j: self.scenes[j][i], descending=descends)
+
+    def addTrackedVar(self, newVar:Quantity):
+        self.trackedVars.append(newVar)
 
 # ----------------------------------------------------------------------------------------------------------------------------------------------------
 
