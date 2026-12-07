@@ -11,6 +11,7 @@ class System:
         self.trackedVars:list[Quantity] = [stepQuantity] # stepgrootheid geeft stapmarkeringen weer
         self.scenes:list[list[Quantity]] = [] # scenes (scene = lijst grootheden)
         self.constraints:list[Constraint] = [] # voorwaarden -> via constraints worden waarden doorgegeven
+        self.values:list[list] = [] # lijst met voor elke scene een lijst met voor elke grootheid een structuur met de waardes (waarde, afgeleiden, ...)
         self.sequence:list[int] = [] # de volgorde van de scenes
 
     def __repr__(self) -> str: return f"System: {self.name}, {len(self.scenes)} scenes"
@@ -20,12 +21,12 @@ class System:
             if v==varToTrack: return i
 
     def newScene(self, identifier:str="$$") -> None: # voegt een scenemarkering toe aan de lijst
-        if identifier=="$$": self.scenes.append(str(len(self.scenes)+1))
-        else: self.scenes.append(identifier)
+        if identifier=="$$": self.values.append([str(len(self.values)+1)])
+        else: self.scenes.append([identifier])
 
     def sortScenes(self, identifier:Quantity, descends=False):
         i = self.getVar(identifier)
-        self.sequence = list(range(len(self.scenes))).sort(key=lambda j: self.scenes[j][i], descending=descends)
+        self.sequence = list(range(len(self.values))).sort(key=lambda j: self.values[j][i], descending=descends)
 
     def addTrackedVar(self, newVar:Quantity):
         self.trackedVars.append(newVar)
