@@ -3,15 +3,20 @@ from units import Unit, readUnitData
 
 # ----------------------------------------------------------------------------------------------------------------------------------------------------
 class Quantity:
-    def __init__(self, name, symbol, unit):
+    def __init__(self, name:str, symbol:str, unit:Unit, linkedTo:str=""): # linkedTo = object waar het bijhoort (bv. v_auto en v_fietser)
         self.symbol = symbol # nog support maken voor meerdere symbolen
         self.unit = unit     # meerdere eenheden
         self.name = name
+        self.linkedTo = linkedTo
 
-    def __str__(self): return f"{self.name} ({self.symbol})"
+    def __str__(self): return f"{self.name} ({self.symbol}{'_' if self.linkedTo!='' else ''}{self.linkedTo})"
     def __repr__(self): return f"Quantity: {self.symbol} with unit {self.unit.short}"
 
+    def __eq__(self, other): return repr(self)==repr(other)
+
 # Value-class zit in formatter.py
+
+# ----------------------------------------------------------------------------------------------------------------------------------------------------
 
 class Function: # steeds één operator met meerdere argumenten => boomstructuur van berekening
     def __init__(self, operator, *args):
@@ -46,9 +51,9 @@ def main():
 
     second = Unit("s", (1, 0, 0, 0,0,0,0))
 
-    time = Quantity("time", "t", second)
+    time = Quantity("time", "t", second, "absolute")
     print(time)
-    print(repr(time))
+    print(repr(time), time==time)
 
     addition = Operator("+", "({} + {})",1, lambda i1, i2: i1+i2)
     subtraction = Operator("-", "({} - {})",1,lambda i1, i2: i1 + i2*(-1))
