@@ -17,6 +17,10 @@ class SimpleEquation:
         else: gegevens = set(waardes)                                   # grootheden gegeven in list of tuple
         return set(self.__representation.keys()).difference(gegevens)
 
+    def needsInputs(self, goal:str|set):
+        if isinstance(goal, set): return set(self.__representation.keys()).difference(goal)
+        return set(self.__representation.keys()).difference({goal})
+
     def __call__(self, waardes:dict) -> float: # gaat uit van een dict: alle gegevens tot hun macht in de representation-dict, en de uitkomst is het omgekeerde
         vrij = self.degreesOfFreedom(waardes)
         if len(vrij)!=1: raise KeyError(f"{len(vrij)} vrijheidsgraden gegeven, exact 1 nodig")
@@ -29,6 +33,25 @@ class SimpleEquation:
 
 #----------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 
+def chainFormulas(formulas:list[SimpleEquation], waardes:dict, goal:str):
+    traceBack = {a:0 for a in waardes.keys()}
+    # volgens mij moet er geen rekening gehouden worden met de lengte van een pad aangezien je steeds door alle formules loopt
+    traceVars = set(traceBack.keys())
+    changes = True
+    while goal not in traceVars and changes:
+        changes = False
+        for f in formulas:
+            dof = f.degreesOfFreedom(traceVars)
+            if len(dof)==1: # zit dus automatisch nog niet in de getracede variabelen
+                dof = dof.pop()
+                traceBack[dof] = max({traceBack[a] for a in f.needsInputs(dof)}) + 1
+                traceVars.add(dof)
+                changes = True
+    if not changes: raise ConnectionError(f"Can't calculate {goal} when given {traceVars}")
+    print(traceBack)
+
+#----------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
 def main() -> None:
     snelheid = SimpleEquation({"v":1,"dt":1,"dx":-1})
     arbeid = SimpleEquation({"F":1,"dx":1,"W":-1})
@@ -37,5 +60,9 @@ def main() -> None:
     print(snelheid({"v":10,"dx":2}))
     print(arbeid({"F":10,"dx":5}))
     print(gaswet({"p":100_000, "V":10, "R":8.31, "T":300}))
+
+    alles = [snelheid, arbeid, gaswet]
+    chainFormulas(alles, {"v":4, "dt":2, "W":24}, "F")
+    #chainFormulas(alles, {"v":4, "dt":2, "W":24}, "p")
 
 if __name__=="__main__": main()
