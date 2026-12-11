@@ -25,7 +25,7 @@ class SimpleEquation:
         vrij = self.degreesOfFreedom(waardes)
         if len(vrij)!=1: raise KeyError(f"{len(vrij)} vrijheidsgraden gegeven, exact 1 nodig")
         totaal:int = 1
-        for currentKey in waardes.keys(): totaal *= waardes[currentKey]**self.__representation[currentKey]
+        for currentKey in set(self.__representation.keys()).difference(vrij): totaal *= waardes[currentKey]**self.__representation[currentKey]
         return totaal**(-self.__representation[vrij.pop()])
 
     def __str__(self): return str(self.__representation)
@@ -63,14 +63,23 @@ def chainFormulas(formulas:list[SimpleEquation], waardes:dict, goal:str) -> floa
         needed = needed.union(formulas[traceFormulas[nieuw]].needsInputs(nieuw))
         needed.remove(nieuw)
         unFound = needed.difference(set(waardes.keys()))
-    print(pad)
+    pad = pad[::-1]
+
+    # uitvoeren pad
+    uitkomsten = waardes.copy()
+    for i, fi in enumerate(pad):
+        print(f"Stap {i+1}: formule {fi}:")
+        volgende = formulas[fi].degreesOfFreedom(uitkomsten).pop()
+        uitkomsten[volgende] = formulas[fi](uitkomsten)
+        print(f"{volgende} berekend: {uitkomsten[volgende]}\n")
+    return uitkomsten[goal]
 
 #----------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 
 def main() -> None:
     snelheid = SimpleEquation({"v":1,"dt":1,"dx":-1})
     arbeid = SimpleEquation({"F":1,"dx":1,"W":-1})
-    vermogen = SimpleEquation({"P":1,"W":-1,"dt":-1})
+    vermogen = SimpleEquation({"P":1,"W":-1,"dt":1})
     gaswet = SimpleEquation({"n":1,"R":1,"T":1,"p":-1,"V":-1})
 
     print(snelheid({"v":10,"dx":2}))
