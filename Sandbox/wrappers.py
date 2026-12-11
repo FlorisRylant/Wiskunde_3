@@ -1,4 +1,6 @@
-def logFirstLevel(func): # print een log van de functie, keyword "logDepth" om te zeggen hoeveel functies diep hij moet gaan
+from time import time, sleep
+
+def logging(func): # print een log van de functie, keyword "logDepth" om te zeggen hoeveel functies diep hij moet gaan
     def wrapper(*args, **kwargs):
         if kwargs.get("logDepth", 0)!=0:
             kwargs["logDepth"] = kwargs["logDepth"]-1
@@ -7,15 +9,31 @@ def logFirstLevel(func): # print een log van de functie, keyword "logDepth" om t
         return func(*args, **{a:kwargs[a] for a in kwargs})
     return wrapper
 
-@logFirstLevel
+def timer(func):
+    def wrapper(*args, **kwargs):
+        t1 = time()
+        out = func(*args, **kwargs)
+        print(f"Time: {1000*(time()-t1):.2f} ms")
+        return out
+    return wrapper
+
+@timer
 def f1(*args, **kwargs):
     print("Testfunction:")
     print(args)
     print(kwargs)
-    f2()
+    f2(*args, **kwargs)
+    for i in range(100000):
+        i = i*i%200
 
-@logFirstLevel
+@logging
 def f2(*args, **kwargs):
     print("reached f2!")
 
-f1(3, 4, baseCase=3, logDepth=-1)
+@logging
+def main():
+    for _ in range(10):
+        f1(3, 4, baseCase=3, logDepth=-1)
+        sleep(0.1)
+
+if __name__ == "__main__": main(logDepth=1)
