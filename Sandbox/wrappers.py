@@ -19,12 +19,17 @@ def timer(func):
 
 #----------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 # checkers
-
-def integerInputs(func):
+def checkInputs(func, typ):
     def wrapper(*args, **kwargs):
-        if not min([isinstance(a, int) for a in args]) or not min([isinstance(a, int) for a in kwargs.values()]): raise TypeError(f"Expected ints, got {args} and {kwargs}")
+        if not min([isinstance(a, typ) for a in args]) or not min([isinstance(a, typ) for a in kwargs.values()]): raise TypeError(f"Expected {typ}, got {args} and {kwargs}")
         return func(*args, **kwargs)
     return wrapper
+
+
+def integerInputs(func): return checkInputs(func, int)
+def floatInputs(func): return checkInputs(func, float)
+def strInputs(func): return checkInputs(func, str)
+def setInputs(func): return checkInputs(func, set)
 
 
 #----------------------------------------------------------------------------------------------------------------------------------------------------------------------------
