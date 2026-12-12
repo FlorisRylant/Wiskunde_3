@@ -17,6 +17,18 @@ def timer(func):
         return out
     return wrapper
 
+#----------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+# checkers
+
+def integerInputs(func):
+    def wrapper(*args, **kwargs):
+        if not min([isinstance(a, int) for a in args]) or not min([isinstance(a, int) for a in kwargs.values()]): raise TypeError(f"Expected ints, got {args} and {kwargs}")
+        return func(*args, **kwargs)
+    return wrapper
+
+
+#----------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
 @timer
 def f1(*args, **kwargs):
     print("Testfunction:")
@@ -26,7 +38,7 @@ def f1(*args, **kwargs):
     for i in range(100000):
         i = i*i%200
 
-@logging
+@integerInputs
 def f2(*args, **kwargs):
     print("reached f2!")
 
